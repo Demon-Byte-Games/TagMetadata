@@ -4,6 +4,10 @@
 
 #include "CoreMinimal.h"
 #include "GameplayTagContainer.h"
+#if OMNITOOLBOX_INSTALLED
+#include "Developer/I_AssetDetails.h"
+#endif
+#include "O_TagMetadata.h"
 #include "Engine/DataAsset.h"
 #include "O_TagMetadataCollection.generated.h"
 
@@ -51,11 +55,11 @@ struct FTagMetadata
 };
 
 /**
- * 
+ * Tag metadata collections are the hosts that connect a tag
+ * to user-assigned data.
  */
-UCLASS(Abstract, Blueprintable,
-	meta=(ShowWorldContextPin, ContextMenuCategory = "Varian's Plugins", ContextMenuEntryName = "Collection", ContextMenuPrefix = "TMDC_"))
-class TAGMETADATA_API UO_TagMetadataCollection : public UObject
+UCLASS(Abstract, Blueprintable,	meta=(ShowWorldContextPin, DisplayName = "Tag Metadata Collection"))
+class TAGMETADATA_API UO_TagMetadataCollection : public UObject, public II_AssetDetails
 {
 	GENERATED_BODY()
 
@@ -73,5 +77,17 @@ public:
 	
 #if WITH_EDITOR
 	virtual void PostEditChangeChainProperty(FPropertyChangedChainEvent& PropertyChangedEvent) override;
+#endif
+
+#if OMNITOOLBOX_INSTALLED
+	virtual bool AppearsInContextMenu_Implementation() const override
+	{
+		return GetClass() == UO_TagMetadataCollection::StaticClass();
+	}
+
+	virtual FString GetDocumentationURL_Implementation() const override
+	{
+		return "https://varian.gitbook.io/varian-docs/tagsmetadata";
+	}
 #endif
 };

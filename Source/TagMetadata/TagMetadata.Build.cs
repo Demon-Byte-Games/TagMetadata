@@ -20,7 +20,16 @@ public class TagMetadata : ModuleRules
 				// ... add other private include paths required here ...
 			}
 			);
-			
+		
+		if(Plugins.GetPlugin("OmniToolbox") != null)
+		{
+			PublicDefinitions.Add("OMNITOOLBOX_INSTALLED=1");
+			PublicDependencyModuleNames.Add("OmniToolbox");
+		}
+		else
+		{
+			PublicDefinitions.Add("OMNITOOLBOX_INSTALLED=0");
+		}
 		
 		PublicDependencyModuleNames.AddRange(
 			new string[]
