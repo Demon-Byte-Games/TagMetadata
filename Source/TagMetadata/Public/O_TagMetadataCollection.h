@@ -85,9 +85,10 @@ public:
 		return GetClass() == UO_TagMetadataCollection::StaticClass();
 	}
 
-	virtual FString GetDocumentationURL_Implementation() const override
+	virtual TArray<FOmniDocumentationLinkAndText> GetDocumentationLinks_Implementation() const override
 	{
-		return "https://varian.gitbook.io/varian-docs/tagsmetadata";
+		//TODO: Update this link
+		return TArray<FOmniDocumentationLinkAndText>{ FOmniDocumentationLinkAndText("https://varian.gitbook.io/varian-docs/tagsmetadata") };
 	}
 #endif
 };

@@ -30,9 +30,9 @@ class TAGMETADATA_API UO_TagMetadata : public UObject, public II_AssetDetails
 		return GetClass() == UO_TagMetadata::StaticClass();
 	}
 
-	virtual FString GetDocumentationURL_Implementation() const override
+	virtual TArray<FOmniDocumentationLinkAndText> GetDocumentationLinks_Implementation() const override
 	{
-		return "https://varian.gitbook.io/varian-docs/tagsmetadata";
+		return TArray<FOmniDocumentationLinkAndText>{ FOmniDocumentationLinkAndText("https://varian.gitbook.io/varian-docs/tagsmetadata") };
 	}
 #endif
 };

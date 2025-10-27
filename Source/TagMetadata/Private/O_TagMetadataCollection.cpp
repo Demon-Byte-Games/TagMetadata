@@ -8,6 +8,11 @@
 #include "Widgets/Notifications/SNotificationList.h"
 #endif
 
+#if OMNITOOLBOX_INSTALLED
+#include "OmniRuntimeMacros.h"
+Omni_SetClassIcon(TagMetadata, O_TagMetadataCollection, TagCollection)
+#endif
+
 UObject* UO_TagMetadataCollection::GetClassDefaultObject(TSubclassOf<UObject> Class)
 {
 	if(Class)
